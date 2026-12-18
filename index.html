@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наследие гор — бурки, папахи, кинжалы</title>
+<meta name="claude:search" content="Сайт-витрина мастерской: бурки, папахи, кинжалы и газыри ручной работы. Светлый минималистичный дизайн как у дорогого магазина одежды, большие фото, каталог с фильтрами и заказ через WhatsApp. Сделан в первую очередь под телефон.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f3f0ea; --card:#e9e5dd; --ink:#121110; --mute:#76716a; --line:rgba(18,17,16,.12);
+  --head:'Inter Tight', system-ui, sans-serif;
+  --body:'Inter', system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.8,.16,1);
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(36px,6.4vw,84px)}
+.label{font-family:var(--head);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.lead{font-size:17px;color:var(--mute);max-width:520px}
+section{padding:clamp(80px,11vw,160px) 0}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;
+  font:500 15px var(--head);letter-spacing:-.01em;white-space:nowrap;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:active{transform:scale(.96)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.line{border:1px solid rgba(243,240,234,.3);color:var(--paper)}
+
+/* ---------- шапка ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;color:#fff;transition:background .4s,color .4s,transform .5s var(--ease)}
+header.solid{background:rgba(243,240,234,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.hide{transform:translateY(-100%)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:600 14px var(--head);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.hnav{display:flex;gap:34px;font:500 14px var(--head)}
+.hnav a{opacity:.75;transition:opacity .3s}
+.hnav a:hover{opacity:1}
+.menu-btn{display:none;font:500 14px var(--head);height:44px;align-items:center;gap:10px}
+.menu-btn i{display:grid;gap:5px}
+.menu-btn i::before,.menu-btn i::after{content:"";width:22px;height:1.5px;background:currentColor;display:block}
+
+/* меню на телефоне */
+.menu{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--paper);padding:0 var(--pad);display:flex;flex-direction:column;
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease),visibility .7s;visibility:hidden}
+.menu.on{clip-path:inset(0);visibility:visible}
+.menu>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+.menu .hbar{flex:none}
+.mclose{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,240,234,.25);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.mclose svg{width:16px;height:16px}
+.menu.on .mclose{transform:rotate(90deg)}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:10px 0}
+.menu nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(10px,1.8vh,16px) 0;border-bottom:1px solid rgba(243,240,234,.12);
+  font:500 clamp(30px,8.6vw,46px)/1.1 var(--head);letter-spacing:-.035em;opacity:0;transform:translateY(26px);transition:opacity .5s,transform .8s var(--ease)}
+.menu nav a:first-child{border-top:1px solid rgba(243,240,234,.12)}
+.menu nav img{width:clamp(46px,13vw,62px);aspect-ratio:1;object-fit:cover;border-radius:10px;flex:none}
+.menu nav i{width:clamp(46px,13vw,62px);text-align:center;font-style:normal;font-size:24px;color:#8c877f;flex:none}
+.menu.on nav a{opacity:1;transform:none}
+.menu.on nav a:nth-child(1){transition-delay:.12s}.menu.on nav a:nth-child(2){transition-delay:.17s}.menu.on nav a:nth-child(3){transition-delay:.22s}
+.menu.on nav a:nth-child(4){transition-delay:.27s}.menu.on nav a:nth-child(5){transition-delay:.32s}
+.mfoot{display:grid;gap:10px;flex:none;padding:16px 0 calc(26px + env(safe-area-inset-bottom));opacity:0;transform:translateY(20px);transition:opacity .5s,transform .8s var(--ease)}
+.menu.on .mfoot{opacity:1;transform:none;transition-delay:.38s}
+.mfoot .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mfoot .btn{width:100%}
+.mnum{text-align:center;color:#8c877f;font-size:13px}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#000;color:#fff;padding:0}
+.hero-img{position:absolute;top:0;bottom:0;right:-11%;width:min(60%,900px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.hero-img img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);animation:heroIn 2s var(--ease) .2s forwards}
+@keyframes heroIn{to{opacity:1;transform:none}}
+/* блик по клинкам: один проход света по металлу */
+.hero-img{transform:translate3d(0,calc(var(--h,0) * 22vh),0) scale(calc(1 + var(--h,0) * .08));will-change:transform}
+.hero-img::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;mix-blend-mode:overlay;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);
+  transform:translateX(-70%);animation:glint 3.6s cubic-bezier(.45,0,.2,1) 1.9s infinite}
+/* блеск проходит за ~1,5 с, потом пауза ~2 с, и снова */
+@keyframes glint{0%{transform:translateX(-70%)}42%,100%{transform:translateX(70%)}}
+.hero-text,.hero-foot .wrap{opacity:calc(1 - var(--h,0) * 1.6);transform:translate3d(0,calc(var(--h,0) * -70px),0)}
+.hero-text{position:relative;z-index:2;padding-top:100px;padding-bottom:110px}
+.hero h1{font-size:clamp(46px,7.2vw,108px);letter-spacing:-.045em;line-height:1;margin-bottom:30px}
+.hero .lead{color:rgba(255,255,255,.62);margin-bottom:38px;opacity:0;animation:show 1s ease .8s forwards}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes rise{to{transform:none}}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:show 1s ease 1s forwards}
+@keyframes show{to{opacity:1}}
+.hero-foot{position:absolute;left:0;right:0;bottom:28px;z-index:2;opacity:0;animation:show 1s ease 1.2s forwards}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;font:500 14px var(--head);color:rgba(255,255,255,.55)}
+.hero-foot nav{display:flex;gap:28px}
+.hero-foot a:hover{color:#fff}
+
+/* ---------- о нас ---------- */
+.about p.big{font:400 clamp(26px,3.9vw,54px)/1.12 var(--head);letter-spacing:-.03em;max-width:1180px;margin-top:22px}
+.about p.big span{color:var(--mute)}
+/* слова загораются при прокрутке */
+/* «О нас»: весь текст чёрный */
+.about .label,.about p.big span,.about p.big .w,.about p.big .w.on{color:var(--ink)}
+
+/* ---------- категории ---------- */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{position:relative;display:block;aspect-ratio:3/4.2;overflow:hidden;border-radius:14px;color:#fff;background:var(--card)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%)}
+.cat .cin{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cat h3{font-size:clamp(28px,2.6vw,40px)}
+.cat .go{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .5s var(--ease)}
+@media (hover:hover){.cat:hover img,.in>.cat.cur:hover img{transform:scale(1.05)}.cat:hover .go{transform:rotate(-45deg)}}
+
+/* ---------- каталог ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:500 14px var(--head);transition:background .3s,color .3s,border-color .3s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px;margin-top:28px;transition:opacity .25s}
+.grid.out{opacity:0}
+.item{text-align:left;display:block;width:100%;animation:up .8s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.item .pic{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card)}
+.item .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+@media (hover:hover){.item:hover .pic img{transform:scale(1.04)}}
+.cat-more{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid var(--line)}
+.cat-more p{font:500 clamp(20px,2vw,26px)/1.2 var(--head);letter-spacing:-.02em}
+.item b{display:block;font:500 16px/1.3 var(--head);letter-spacing:-.01em;margin-top:14px}
+.item small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+
+/* ---------- веер: бурка, папаха, кинжал ---------- */
+.fan-sec{padding:clamp(40px,6vw,90px) 0 clamp(80px,10vw,140px);overflow:hidden}
+.fan-sec .shead{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+.fan{--w:clamp(150px,23vw,320px);--sp:108%;position:relative;height:calc(var(--w) * 1.34 + 80px);display:grid;place-items:center}
+.fc{position:absolute;width:var(--w);aspect-ratio:3/4;border-radius:14px;overflow:hidden;color:#fff;background:var(--card);
+  box-shadow:0 30px 60px -20px rgba(18,17,16,.35);
+  transform:translateX(calc(var(--k) * var(--p,0) * var(--sp))) translateY(calc(var(--a) * var(--p,0) * 26px)) rotate(calc(var(--k) * var(--p,0) * 7deg)) scale(calc(1 - var(--a) * (1 - var(--p,0)) * .06))}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
+.fc span{position:absolute;left:16px;bottom:14px;z-index:2;font:500 clamp(18px,2vw,26px) var(--head);letter-spacing:-.02em}
+.fc[style*="--k:0"]{z-index:2}
+.fc[style*="--k:1"] span{left:auto;right:16px}
+
+/* ---------- комплект ---------- */
+.set{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.set .pic{border-radius:14px;overflow:hidden;aspect-ratio:1246/856}
+.set .pic img{width:100%;height:100%;object-fit:cover}
+.set h2{margin:18px 0 22px}
+.set .lead{margin-bottom:34px}
+
+/* ---------- как заказать ---------- */
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:24px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step h3{font-size:clamp(24px,2.6vw,36px)}
+.step p{color:var(--mute)}
+
+/* ---------- финал + подвал ---------- */
+.end{background:var(--ink);color:var(--paper);padding:clamp(90px,12vw,170px) 0 34px}
+.end h2{font-size:clamp(46px,9vw,140px);letter-spacing:-.05em;line-height:.92;margin:18px 0 28px}
+.end .lead{color:#a8a39b;margin-bottom:38px}
+.end .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.end .tel{font:500 17px var(--head);margin-left:14px;color:#cfcac2}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(90px,12vw,160px);padding-top:26px;border-top:1px solid rgba(243,240,234,.14);font-size:13px;color:#8c877f}
+.foot .logo{color:var(--paper)}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* ---------- плавающая кнопка ---------- */
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;height:56px;padding:0 22px 0 18px;border-radius:999px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;gap:10px;font:500 15px var(--head);box-shadow:0 12px 40px rgba(0,0,0,.25);
+  transform:translateY(140%);transition:transform .6s var(--ease)}
+.fab.on{transform:none}
+.fab svg{width:20px;height:20px}
+
+/* ---------- карточка товара (шторка) ---------- */
+.veil{position:fixed;inset:0;z-index:70;background:rgba(18,17,16,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.veil.on{opacity:1;visibility:visible}
+.sheet{position:fixed;z-index:71;background:var(--paper);display:grid;transition:transform .6s var(--ease),opacity .4s,visibility .6s;
+  left:50%;top:50%;width:min(1000px,92vw);max-height:88vh;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;
+  transform:translate(-50%,-46%);opacity:0;visibility:hidden}
+.sheet.on{transform:translate(-50%,-50%);opacity:1;visibility:visible}
+.sheet .sp{background:var(--card)}
+.sheet .sp img{width:100%;height:100%;max-height:88vh;object-fit:cover}
+.sheet .si{padding:clamp(24px,4vw,50px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.sheet h3{font-size:clamp(30px,3.4vw,46px)}
+.sheet p{color:var(--mute)}
+.sheet .price{color:var(--ink);font:500 15px var(--head);margin-bottom:12px}
+.sheet .btn{width:100%}
+.sheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(243,240,234,.9);font-size:20px;display:grid;place-items:center}
+.sheet .grab{display:none}
+
+/* появление при скролле */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* фото открываются занавесом снизу вверх */
+.cur{clip-path:inset(100% 0 0 0 round 14px);transition:clip-path 1.3s var(--ease),transform .5s cubic-bezier(.3,1.5,.5,1)}
+.cur img{transform:scale(1.25);transition:transform 1.6s var(--ease)}
+.in>.cur,.cur.in{clip-path:inset(0 0 0 0 round 14px)}
+.in>.cur img,.cur.in img{transform:none}
+.in>.cur:nth-child(2){transition-delay:.12s,0s}.in>.cur:nth-child(2) img{transition-delay:.12s}
+.in>.cur:nth-child(3){transition-delay:.24s,0s}.in>.cur:nth-child(3) img{transition-delay:.24s}
+.in>.cur:nth-child(4){transition-delay:.36s,0s}.in>.cur:nth-child(4) img{transition-delay:.36s}
+.item{animation:none}
+.item .pic{clip-path:inset(100% 0 0 0 round 12px);transition:clip-path 1.2s var(--ease),transform .5s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--d,0) * 90ms),0s}
+.item .pic img{transform:scale(1.25);transition:transform 1.5s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.item b,.item small{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms + .35s)}
+.item.in .pic{clip-path:inset(0 0 0 0 round 12px)}
+.item.in .pic img{transform:none}
+.item.in b,.item.in small{opacity:1;transform:none}
+@media (hover:hover){.item.in:hover .pic img{transform:scale(1.04);transition-delay:0s}}
+
+/* отклик на нажатие: вдавливается и пружинит назад */
+.btn,.chips button{transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s,border-color .3s}
+.btn:active,.chips button:active{transform:scale(.96);transition-duration:.12s}
+.cat.cur:active{transform:scale(.97);transition-duration:.12s,.12s}
+.item:active .pic{transform:scale(.96);transition-duration:1.2s,.12s}
+
+/* полёт фото из карточки */
+.fly{position:fixed;z-index:80;object-fit:cover;pointer-events:none;margin:0}
+
+/* ---------- телефон ---------- */
+@media (max-width:900px){
+  .hnav{display:none}
+  .menu-btn{display:flex}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cat{aspect-ratio:3/4;border-radius:12px}
+  .cat .cin{padding:14px}
+  .cat h3{font-size:22px}
+  .cat .go{width:34px;height:34px;font-size:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}
+  .hero-img{width:100%;right:0;opacity:.55}
+  .hero-foot nav{display:none}
+  .fan{--w:44vw;--sp:60%}
+  .set{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:10px;padding:26px 0}
+  .end .tel{margin:14px 0 0;width:100%}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92svh;grid-template-columns:1fr;grid-template-rows:auto auto;border-radius:22px 22px 0 0;
+    transform:translateY(100%);opacity:1;overflow-y:auto}
+  .sheet.on{transform:translateY(var(--dy,0px))}
+  .sheet .sp img{max-height:56svh;height:auto;aspect-ratio:4/4.4}
+  .sheet .si{padding:22px 20px calc(28px + env(safe-area-inset-bottom));gap:10px}
+  .sheet .grab{display:block;position:absolute;top:8px;left:50%;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.8);transform:translateX(-50%);z-index:2}
+}
+@media (max-width:560px){
+  .hero .acts{display:grid;grid-template-columns:1fr}
+  .hero .acts .btn{width:100%}
+  .cat-more .btn{width:100%}
+  .hero h1{font-size:11.4vw}
+  .fab{width:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}
+  .fab svg{width:22px;height:22px}
+  .fc span{font-size:15px;left:12px;bottom:10px}
+  .fc[style*="--k:1"] span{right:12px}
+  .end .acts .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a href="#top" class="logo">Наследие гор</a>
+    <nav class="hnav">
+      <a href="#catalog" data-f="burka">Бурки</a>
+      <a href="#catalog" data-f="papaha">Папахи</a>
+      <a href="#catalog" data-f="kinzhal">Кинжалы</a>
+      <a href="#catalog" data-f="gazyri">Газыри</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="menu-btn" id="openMenu" aria-label="Открыть меню">Меню <i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="hbar"><span class="logo">Наследие гор</span>
+    <button class="mclose" id="closeMenu" aria-label="Закрыть меню"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <nav>
+    <a href="#catalog" data-f="burka"><span>Бурки</span><img src="img/burka-1.jpg" alt=""></a>
+    <a href="#catalog" data-f="papaha"><span>Папахи</span><img src="img/papaha-1.jpg" alt=""></a>
+    <a href="#catalog" data-f="kinzhal"><span>Кинжалы</span><img src="img/kinzhal-1.jpg" alt=""></a>
+    <a href="#catalog" data-f="gazyri"><span>Газыри</span><img src="img/gazyri-1.jpg" alt=""></a>
+    <a href="#contact"><span>Контакты</span><i>→</i></a>
+  </nav>
+  <div class="mfoot">
+    <a class="btn light" data-wa target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/></svg>
+      Написать в WhatsApp</a>
+    <div class="two">
+      <a class="btn line" data-tel>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>
+        Позвонить</a>
+      <a class="btn line" data-ig target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        Instagram</a>
+    </div>
+    <p class="mnum" id="mnum"></p>
+  </div>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-img"><img src="img/hero-dark.jpg" alt="Два кинжала с костяными рукоятями"></div>
+  <div class="wrap hero-text">
+    <h1>
+      <span class="ln"><span style="--d:.15s">Бурки, папахи</span></span>
+      <span class="ln"><span style="--d:.27s">и кинжалы</span></span>
+      <span class="ln"><span style="--d:.39s">ручной работы</span></span>
+    </h1>
+    <p class="lead">Делаем по старинным технологиям — каждую вещь под конкретного человека.</p>
+    <div class="acts">
+      <a href="#catalog" class="btn light">Смотреть каталог →</a>
+      <a class="btn ghost wa" data-wa target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/></svg>
+        Написать в WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <nav><a href="#catalog" data-f="burka">Бурки</a><a href="#catalog" data-f="papaha">Папахи</a><a href="#catalog" data-f="kinzhal">Кинжалы</a></nav>
+      <span>Листайте ↓</span>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="label rv">О нас</div>
+    <p class="big rv d1" id="words">Шьём бурки и папахи и делаем кинжалы в своей мастерской. <span>По традициям горцев — и под каждого человека отдельно.</span></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="rv">Категории</h2>
+    </div>
+    <div class="cats" id="cats">
+      <a class="cat cur" href="#catalog" data-f="burka"><img src="img/burka-1.jpg" alt=""><div class="cin"><h3>Бурки</h3><span class="go">→</span></div></a>
+      <a class="cat cur" href="#catalog" data-f="papaha"><img src="img/papaha-1.jpg" alt=""><div class="cin"><h3>Папахи</h3><span class="go">→</span></div></a>
+      <a class="cat cur" href="#catalog" data-f="kinzhal"><img src="img/kinzhal-1.jpg" alt=""><div class="cin"><h3>Кинжалы</h3><span class="go">→</span></div></a>
+      <a class="cat cur" href="#catalog" data-f="gazyri"><img src="img/gazyri-1.jpg" alt=""><div class="cin"><h3>Газыри</h3><span class="go">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="rv">Каталог</h2>
+      <p class="lead rv d1">Цены — по запросу. Нажмите на товар, чтобы посмотреть и спросить в WhatsApp.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button data-c="all" aria-pressed="true">Все</button>
+      <button data-c="burka" aria-pressed="false">Бурки</button>
+      <button data-c="papaha" aria-pressed="false">Папахи</button>
+      <button data-c="kinzhal" aria-pressed="false">Кинжалы</button>
+      <button data-c="gazyri" aria-pressed="false">Газыри</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="cat-more rv">
+      <p>Больше работ — в нашем Instagram</p>
+      <a class="btn dark" data-ig target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        Смотреть Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="fan-sec">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="rv">В наличии и под заказ</h2>
+      <p class="lead rv d1">Бурки, папахи и кинжалы — разных размеров, цветов и отделки.</p>
+    </div>
+    <div class="fan" id="fan">
+      <a class="fc" href="#catalog" data-f="burka" style="--k:-1;--a:1"><img src="img/burka-1.jpg" alt="Бурки"><span>Бурки</span></a>
+      <a class="fc" href="#catalog" data-f="kinzhal" style="--k:1;--a:1"><img src="img/kinzhal-1.jpg" alt="Кинжалы"><span>Кинжалы</span></a>
+      <a class="fc" href="#catalog" data-f="papaha" style="--k:0;--a:0"><img src="img/papaha-1.jpg" alt="Папахи"><span>Папахи</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap set">
+    <div class="pic cur"><img src="img/set.jpg" alt="Белая и чёрная бурки с папахами"></div>
+    <div>
+      <div class="label rv">Комплект</div>
+      <h2 class="rv d1">Полный образ под ваш праздник</h2>
+      <p class="lead rv d2">Бурка, папаха, кинжал и газыри — подберём всё вместе, в одном стиле и по вашим размерам. Для свадьбы, выступления или в подарок.</p>
+      <a class="btn dark rv d3" data-wa data-text="Здравствуйте! Хочу собрать комплект: бурка, папаха, кинжал." target="_blank" rel="noopener">Собрать комплект</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead"><h2 class="rv">Как заказать</h2></div>
+    <div class="steps">
+      <div class="step rv"><span class="label">Шаг 1</span><h3>Напишите нам</h3><p>В WhatsApp. Расскажите, что нужно, или пришлите фото примера.</p></div>
+      <div class="step rv"><span class="label">Шаг 2</span><h3>Подберём размер</h3><p>Покажем варианты, поможем с меркой, назовём цену и сроки.</p></div>
+      <div class="step rv"><span class="label">Шаг 3</span><h3>Отправим вам</h3><p>Аккуратно упакуем и доставим в ваш город.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <div class="label rv" style="color:#8c877f">Контакты</div>
+    <h2 class="rv d1">Напишите<br>нам</h2>
+    <p class="lead rv d2">Ответим на вопросы, подберём размер и назовём цену.</p>
+    <div class="acts rv d3">
+      <a class="btn light" data-wa target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/></svg>
+        Написать в WhatsApp</a>
+      <a class="btn line" data-ig target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        Instagram</a>
+      <a class="tel" id="tel"></a>
+    </div>
+    <div class="foot">
+      <span class="logo">Наследие гор</span>
+      <nav><a href="#catalog" data-f="burka">Бурки</a><a href="#catalog" data-f="papaha">Папахи</a><a href="#catalog" data-f="kinzhal">Кинжалы</a><a href="#catalog" data-f="gazyri">Газыри</a><a data-ig target="_blank" rel="noopener">Instagram</a></nav>
+      <span>© 2026</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="fab" id="fab" data-wa target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/></svg>WhatsApp</a>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Товар">
+  <span class="grab"></span>
+  <div class="sp"><img id="sImg" alt=""></div>
+  <div class="si">
+    <span class="label" id="sCat"></span>
+    <h3 id="sName"></h3>
+    <p id="sDesc"></p>
+    <p class="price">Цена по запросу</p>
+    <a class="btn dark" id="sWa" target="_blank" rel="noopener">Узнать цену в WhatsApp</a>
+  </div>
+  <button class="x" id="sX" aria-label="Закрыть">×</button>
+</div>
+
+<script>
+{
+  /* ====== НАСТРОЙКИ ====== */
+  const WA = '79898846709';            // номер WhatsApp: только цифры
+  const PHONE = '+7 989 884-67-09';    // телефон для показа на сайте
+  const INSTA = 'https://www.instagram.com/burki_001/';
+
+  /* ====== ТОВАРЫ ====== */
+  const names = {burka:'Бурки', papaha:'Папахи', kinzhal:'Кинжалы', gazyri:'Газыри'};
+  const items = [
+    {c:'burka',   n:'Бурки чёрные и белые', d:'Войлок из овечьей шерсти, ручная работа. Шьём любой длины.',                img:'img/burka-1.jpg'},
+    {c:'papaha',  n:'Папаха белая',          d:'Пышная папаха из длинной овечьей шерсти. Подгоняем по размеру головы.',     img:'img/papaha-1.jpg'},
+    {c:'kinzhal', n:'Кинжал в ножнах',       d:'Чёрная рукоять, ножны в коже с гравированными накладками.',                 img:'img/kinzhal-1.jpg'},
+    {c:'gazyri',  n:'Газырница на ремне',    d:'Кожаный ремень, газыри с гравированными наконечниками.',                    img:'img/gazyri-1.jpg'},
+    {c:'burka',   n:'Бурки с папахами',      d:'Белая и чёрная бурки — можно заказать в комплекте с папахой.',              img:'img/burka-2.jpg'},
+    {c:'papaha',  n:'Папахи чёрные и белые', d:'Чёрные, белые и серые — большой выбор в наличии и под заказ.',              img:'img/papaha-2.jpg'},
+    {c:'kinzhal', n:'Кинжалы с гравировкой', d:'Рукояти из тёмного дерева или чёрные. Разные варианты отделки.',            img:'img/kinzhal-2.jpg'},
+    {c:'gazyri',  n:'Кинжал с газырницей',   d:'Комплект: кинжал в ножнах и газыри на ремне.',                              img:'img/gazyri-2.jpg'},
+  ];
+
+  const $ = id => document.getElementById(id);
+  const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = false;
+
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(a.dataset.text || 'Здравствуйте! Хочу узнать подробнее о ваших изделиях.'));
+  $('tel').textContent = PHONE;
+  $('tel').href = 'tel:+' + WA;
+  document.querySelectorAll('[data-ig]').forEach(a => a.href = INSTA);
+  document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:+' + WA);
+  $('mnum').textContent = PHONE;
+
+  /* каталог */
+  let cur = 'all', shown = [];
+  const grid = $('grid');
+  function render(){
+    shown = items.filter(p => cur === 'all' || p.c === cur);
+    const cols = innerWidth <= 900 ? 2 : 4;
+    grid.innerHTML = shown.map((p,i) => `
+      <button class="item" style="--d:${i % cols}" data-i="${i}">
+        <div class="pic"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"></div>
+        <b>${esc(p.n)}</b><small>Цена по запросу</small>
+      </button>`).join('');
+    grid.querySelectorAll('.item').forEach(el => io.observe(el));
+  }
+  function filter(c){
+    if(c === cur) return;
+    cur = c;
+    document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+    grid.classList.add('out');
+    setTimeout(() => { render(); grid.classList.remove('out'); }, reduce ? 0 : 220);
+  }
+  $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if(b) filter(b.dataset.c); });
+  document.querySelectorAll('a[data-f]').forEach(a => a.addEventListener('click', () => { filter(a.dataset.f); closeMenu(); }));
+
+  /* шторка товара */
+  const sheet = $('sheet'), veil = $('veil'), sImg = $('sImg');
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  let fromPic = null, busy = false;
+  // фото «летит» из одного места в другое
+  function fly(src, a, b, r1, r2, done){
+    const c = document.createElement('img');
+    c.src = src; c.className = 'fly';
+    const box = (r, rad) => ({left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', borderRadius:rad});
+    Object.assign(c.style, box(a, r1));
+    document.body.appendChild(c);
+    const an = c.animate([box(a, r1), box(b, r2)], {duration:620, easing:EASE, fill:'forwards'});
+    an.onfinish = () => { done(); c.remove(); };
+  }
+  const visible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+  function openSheet(p, pic){
+    sImg.src = p.img; sImg.alt = p.n;
+    $('sCat').textContent = names[p.c];
+    $('sName').textContent = p.n; $('sDesc').textContent = p.d;
+    $('sWa').href = wa('Здравствуйте! Интересует: ' + p.n + '. Подскажите цену и сроки.');
+    sheet.style.setProperty('--dy','0px');
+    sheet.scrollTop = 0;
+    veil.classList.add('on'); document.body.style.overflow = 'hidden';
+    fromPic = pic || null;
+    if(!fromPic || busy){ sheet.classList.add('on'); return; }
+    // фото вырастает из карточки
+    busy = true;
+    const a = fromPic.getBoundingClientRect();
+    sheet.style.transition = 'none';
+    sheet.classList.add('on');
+    const b = sImg.getBoundingClientRect();
+    sImg.style.opacity = 0; fromPic.style.opacity = 0;
+    sheet.animate([{opacity:0},{opacity:1}], {duration:380, delay:140, easing:'ease', fill:'backwards'});
+    fly(p.img, a, b, '12px', getComputedStyle(sImg).borderRadius || '0px', () => {
+      sImg.style.opacity = ''; fromPic.style.opacity = ''; sheet.style.transition = ''; busy = false;
+    });
+  }
+  function closeSheet(swiped){
+    veil.classList.remove('on'); document.body.style.overflow = '';
+    if(!sheet.classList.contains('on')) return;
+    if(swiped || !fromPic || busy || !visible(fromPic)){ sheet.classList.remove('on'); return; }
+    // фото возвращается в карточку
+    busy = true;
+    const a = sImg.getBoundingClientRect(), b = fromPic.getBoundingClientRect(), pic = fromPic;
+    pic.style.opacity = 0; sImg.style.opacity = 0;
+    const fade = sheet.animate([{opacity:1},{opacity:0}], {duration:300, easing:'ease', fill:'forwards'});
+    fly(sImg.src, a, b, '0px', '12px', () => { pic.style.opacity = ''; busy = false; });
+    fade.onfinish = () => {
+      sheet.style.transition = 'none'; sheet.classList.remove('on');
+      sheet.offsetHeight; fade.cancel(); sheet.style.transition = ''; sImg.style.opacity = '';
+    };
+  }
+  grid.addEventListener('click', e => { const b = e.target.closest('.item'); if(b) openSheet(shown[+b.dataset.i], b.querySelector('.pic')); });
+  $('sX').onclick = () => closeSheet(); veil.onclick = () => closeSheet();
+  addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSheet(); closeMenu(); } });
+  // смахнуть вниз, чтобы закрыть (телефон)
+  let y0 = null, dy = 0;
+  sheet.addEventListener('touchstart', e => { if(sheet.scrollTop <= 0){ y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; } }, {passive:true});
+  sheet.addEventListener('touchmove', e => { if(y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.setProperty('--dy', dy + 'px'); }, {passive:true});
+  sheet.addEventListener('touchend', () => { if(y0 === null) return; sheet.style.transition = ''; y0 = null; if(dy > 110) closeSheet(true); else sheet.style.setProperty('--dy','0px'); });
+
+  /* меню */
+  const menu = $('menu');
+  function closeMenu(){ menu.classList.remove('on'); menu.setAttribute('aria-hidden','true'); }
+  $('openMenu').onclick = () => { menu.classList.add('on'); menu.setAttribute('aria-hidden','false'); };
+  $('closeMenu').onclick = closeMenu;
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* прокрутка: шапка, кнопка, стопка категорий, раскрытие фото */
+  const hdr = $('hdr'), fab = $('fab'), fan = $('fan'), hero = document.querySelector('.hero');
+  // «О нас»: каждое слово — отдельный элемент
+  const wordsP = $('words');
+  (function split(node){
+    [...node.childNodes].forEach(n => {
+      if(n.nodeType === 3){
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if(!t) return;
+          if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t));
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); }
+        });
+        n.replaceWith(f);
+      } else if(n.nodeType === 1 && !n.classList.contains('w')) split(n);
+    });
+  })(wordsP);
+  const words = [...wordsP.querySelectorAll('.w')];
+  let lit = -1;
+  let lastY = 0, ticking = false;
+  function onScroll(){
+    const y = scrollY, vh = innerHeight;
+    {
+      // первый экран уходит вглубь
+      hero.style.setProperty('--h', Math.min(1, y / vh).toFixed(3));
+      // слова загораются по мере прокрутки
+      const r = wordsP.getBoundingClientRect();
+      const pr = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .35 + r.height)));
+      const n = Math.round(pr * words.length);
+      if(n !== lit){ words.forEach((w, i) => w.classList.toggle('on', i < n)); lit = n; }
+    }
+    hdr.classList.toggle('solid', y > vh - 80);
+    hdr.classList.toggle('hide', y > lastY + 2 && y > vh);
+    if(y < lastY - 2) hdr.classList.remove('hide');
+    lastY = y;
+    fab.classList.toggle('on', y > vh * .7 && y < document.body.scrollHeight - vh * 1.6);
+    if(!reduce){
+      // веер раскрывается при прокрутке
+      const r = fan.getBoundingClientRect();
+      fan.style.setProperty('--p', Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .55))).toFixed(3));
+    } else fan.style.setProperty('--p', 1);
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll);
+
+  /* плавное появление */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // занавес: следим за контейнером, а не за обрезанным фото
+  document.querySelectorAll('.cur').forEach(el => io.observe(el.parentElement));
+  // чтобы на iPhone срабатывало «вдавливание» при касании
+  document.addEventListener('touchstart', () => {}, {passive:true});
+
+  render(); onScroll();
+}
+</script>
+</body>
+</html>
